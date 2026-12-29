@@ -75,11 +75,28 @@ Its published coordinates and example objects are not a verified route
 in every neighborhood. For immediate play, use the separate browser demo
 subject to current deployment verification.
 
-## Pack format
+## Pack format and validation boundary
 
-Quest packs are JSON validated by the player (`validatePack`).
-The format spec, authoring guide, validator, and generator live in
-[ZQM-Labs/quest-authoring](https://github.com/ZQM-Labs/quest-authoring).
+Quest packs are JSON validated by the player (`validatePack`). The format
+specification, authoring guide, Python validator, and HTML-preview generator
+live in [ZQM-Labs/quest-authoring](https://github.com/ZQM-Labs/quest-authoring).
+
+The pack CI workflow currently checks out the authoring validator at the
+immutable revision
+[`feca0db4d999510d022b23655bdc524d8ceee70d`](https://github.com/ZQM-Labs/quest-authoring/commit/feca0db4d999510d022b23655bdc524d8ceee70d),
+rather than tracking the latest `main`. This preserves a reviewed validator
+snapshot, but it means the pack workflow does **not** automatically exercise
+newer authoring-CLI preflight behavior. In particular, the current
+quest-authoring `main` rejects duplicate JSON keys, non-standard
+`NaN`/`Infinity` values, malformed UTF-8, and files over 4 MiB before
+schema validation; those strict-source checks are not present in the pinned
+CI revision. Do not treat the pinned pack CI result as evidence that those
+newer checks ran. Runtime acceptance still requires loading the exact artifact
+in the target player version and completing the release checks above.
+
+At present, `editions/` contains edition documentation but no committed
+edition JSON artifacts; the workflow explicitly reports that state and
+validates edition JSON files when they are added.
 
 ## Running a game
 
@@ -167,19 +184,30 @@ MIT — see [LICENSE](LICENSE).
 
 ## Validation
 
-This repository uses GitHub Actions for continuous integration. See [CI workflow](.github/workflows/ci.yml) for details.
-
-To validate locally:
+GitHub Actions runs separate content and documentation checks on the
+repository's self-hosted Linux runner:
 
 ```bash
-# Run documentation checks
+# Python documentation and relative-link checks
 python scripts/check_docs.py
+
+# Node content tests (package.json uses Node's built-in test runner)
+npm test
+
+# Validate the public sample using the current authoring repository
+git clone https://github.com/ZQM-Labs/quest-authoring.git
+python quest-authoring/validator/validate_pack.py sample-quest/wisp-sample.json
 ```
+
+The pack workflow's immutable validator pin is documented under
+[Pack format and validation boundary](#pack-format-and-validation-boundary).
+The Python tooling dependency is PyYAML, used by the authoring generator;
+the pack JSON itself requires no build step.
 
 ## Installation
 
 Clone the repository — the packs are plain JSON and need no build step.
-The one dependency (PyYAML) is used by the pack validation tooling:
+PyYAML is used by the authoring generator; the pack JSON itself requires no runtime package installation:
 
 ```bash
 git clone https://github.com/ZQM-Labs/quest-packs.git
