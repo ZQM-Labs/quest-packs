@@ -14,12 +14,6 @@
 
 A versioned **quest-pack catalog for ZQM Labs location-based scavenger-hunt games**, including playable sample content and release editions. Packs define the stops, puzzles, hints, and story variants consumed by the ZQM Labs quest player; the public sample demonstrates the format, while private paid-edition answer keys and print sets are not stored here. Use this repository to explore, validate, and version game content—not as evidence that every edition is currently bookable.
 
-## Quickstart
-
-- **Play without venue setup:** visit the [Wisp's Lost Lanterns browser demo](https://zqmlabs.com/games/hunt-for-wisps/play/?demo=1) after confirming the current deployment. It is a **separate built-in demo**, not the JSON sample below.
-- **Learn the six-stop pack format:** follow the [free Wisp's Warm-Up sample guide](sample-quest/README.md) to inspect and validate its public JSON.
-- **Host your own authorized route:** start with the [first quest tutorial](https://github.com/ZQM-Labs/quest-authoring/blob/main/guide/write-your-first-quest.md), then venue permissions, player compatibility and playtests. A sample URL or JSON file does not create a ready-made host event.
-
 ## Purpose and scope
 
 The public catalog of ZQM Labs quest-pack samples, edition documentation, and release artifacts. It is a content catalog, not proof that every edition is bookable or field-ready.
@@ -31,6 +25,12 @@ The public catalog of ZQM Labs quest-pack samples, edition documentation, and re
 **What this repository is:** The versioned catalog of quest-pack editions (`editions/`), the free 6-stop sample quest *Wisp's Warm-Up* (`sample-quest/`), and the example configuration for the quest-authoring generator.
 
 **What it contributes:** This is where editions ship: each edition is published as a GitHub Release from this repo, and the sample quest is the public, playable demonstration of the pack format. Paid-edition answer keys and print sets are delivered privately and are never stored here. The pack format, validator, and generator live in quest-authoring, which this repo's documentation cross-references.
+
+## Quickstart
+
+- **Play without venue setup:** visit the [Wisp's Lost Lanterns browser demo](https://zqmlabs.com/games/hunt-for-wisps/play/?demo=1) after confirming the current deployment. It is a **separate built-in demo**, not the JSON sample below.
+- **Learn the six-stop pack format:** follow the [free Wisp's Warm-Up sample guide](sample-quest/README.md) to inspect and validate its public JSON.
+- **Host your own authorized route:** start with the [first quest tutorial](https://github.com/ZQM-Labs/quest-authoring/blob/main/guide/write-your-first-quest.md), then venue permissions, player compatibility and playtests. A sample URL or JSON file does not create a ready-made host event.
 
 ## Future host-oriented formats (concepts only)
 
