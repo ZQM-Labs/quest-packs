@@ -32,6 +32,25 @@ The public catalog of ZQM Labs quest-pack samples, edition documentation, and re
 - **Learn the six-stop pack format:** follow the [free Wisp's Warm-Up sample guide](sample-quest/README.md) to inspect and validate its public JSON.
 - **Host your own authorized route:** start with the [first quest tutorial](https://github.com/ZQM-Labs/quest-authoring/blob/main/guide/write-your-first-quest.md), then venue permissions, player compatibility and playtests. A sample URL or JSON file does not create a ready-made host event.
 
+### Installation
+
+Clone the repository — the packs are plain JSON and need no build step.
+PyYAML is used by the authoring generator; the pack JSON itself requires no runtime package installation:
+
+```bash
+git clone https://github.com/ZQM-Labs/quest-packs.git
+cd quest-packs
+pip install -r requirements.txt
+```
+
+
+### Usage
+
+Pick an edition from [The editions](#the-editions), generate or download
+its pack, and load it into the quest player to run a game. The free
+sample quest is the quickest way to see the pack format in action.
+undefined
+
 ## Future host-oriented formats (concepts only)
 
 The [evergreen six-stop quest concepts](docs/evergreen-civic-quest-concepts.md) outline civic heritage, neighborhood, workplace and supervised education story patterns. They are **not released packs, validated local routes, or currently orderable white-label products**. Any new edition must pass the existing pack validator, target player acceptance, lawful route review, playtests, and separate commercial release gates.
@@ -182,6 +201,28 @@ The edition table is a catalog/status summary, not proof that a date-specific ev
 
 For Wisp's Lost Lanterns, verify the exact GitHub Release/tag, tested pack artifact, compatible player version, playtest/field-validation record, and organizer materials. Separately verify the end-to-end checkout/payment/confirmation/fulfillment path. Keep these as separate gates: a published pack is not proof of working checkout, and working checkout is not proof of field approval. Until evidence is linked, label unresolved states **unverified** rather than assuming the scheduled window or the existing "Pilot" label proves completion.
 
+## Validation
+
+GitHub Actions runs separate content and documentation checks on the
+repository's self-hosted Linux runner:
+
+```bash
+# Python documentation and relative-link checks
+python scripts/check_docs.py
+
+# Node content tests (package.json uses Node's built-in test runner)
+npm test
+
+# Validate the public sample using the current authoring repository
+git clone https://github.com/ZQM-Labs/quest-authoring.git
+python quest-authoring/validator/validate_pack.py sample-quest/wisp-sample.json
+```
+
+The pack workflow's immutable validator pin is documented under
+[Pack format and validation boundary](#pack-format-and-validation-boundary).
+The Python tooling dependency is PyYAML, used by the authoring generator;
+the pack JSON itself requires no build step.
+
 ## Coordinate reference systems and spatial semantics
 
 Quest-pack JSON can include checkpoint coordinates, but the published sample's example coordinates and objects are explicitly not a verified route in every neighborhood. A pack passing structural validation does not establish coordinate accuracy, lawful access, venue permission, safe placement, accessibility, or current route conditions. Preserve coordinate field semantics and axis order from the SPEC; document source, CRS, units, and transformations for any real route. Review every real checkpoint on site before an event.
@@ -212,43 +253,3 @@ Maintained independently by ZQM Labs as the public quest-pack catalog. Keep edit
 ## License
 
 MIT — see [LICENSE](LICENSE).
-
-## Validation
-
-GitHub Actions runs separate content and documentation checks on the
-repository's self-hosted Linux runner:
-
-```bash
-# Python documentation and relative-link checks
-python scripts/check_docs.py
-
-# Node content tests (package.json uses Node's built-in test runner)
-npm test
-
-# Validate the public sample using the current authoring repository
-git clone https://github.com/ZQM-Labs/quest-authoring.git
-python quest-authoring/validator/validate_pack.py sample-quest/wisp-sample.json
-```
-
-The pack workflow's immutable validator pin is documented under
-[Pack format and validation boundary](#pack-format-and-validation-boundary).
-The Python tooling dependency is PyYAML, used by the authoring generator;
-the pack JSON itself requires no build step.
-
-## Installation
-
-Clone the repository — the packs are plain JSON and need no build step.
-PyYAML is used by the authoring generator; the pack JSON itself requires no runtime package installation:
-
-```bash
-git clone https://github.com/ZQM-Labs/quest-packs.git
-cd quest-packs
-pip install -r requirements.txt
-```
-
-## Usage
-
-Pick an edition from [The editions](#the-editions), generate or download
-its pack, and load it into the quest player to run a game. The free
-sample quest is the quickest way to see the pack format in action.
-undefined
