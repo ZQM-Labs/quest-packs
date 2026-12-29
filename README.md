@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD033 MD012 -->
 
-# Quest Packs — ZQM Labs
+# Quest Packs — versioned public sample and release catalog for ZQM Labs quests
 
 <!-- ZQM-START -->
 <!-- markdownlint-disable MD033 -->
@@ -14,13 +14,17 @@
 
 A versioned **quest-pack catalog for ZQM Labs location-based scavenger-hunt games**, including playable sample content and release editions. Packs define the stops, puzzles, hints, and story variants consumed by the ZQM Labs quest player; the public sample demonstrates the format, while private paid-edition answer keys and print sets are not stored here. Use this repository to explore, validate, and version game content—not as evidence that every edition is currently bookable.
 
-## First visit: browser demo or editable public sample?
+## Quickstart
 
 - **Play without venue setup:** visit the [Wisp's Lost Lanterns browser demo](https://zqmlabs.com/games/hunt-for-wisps/play/?demo=1) after confirming the current deployment. It is a **separate built-in demo**, not the JSON sample below.
 - **Learn the six-stop pack format:** follow the [free Wisp's Warm-Up sample guide](sample-quest/README.md) to inspect and validate its public JSON.
 - **Host your own authorized route:** start with the [first quest tutorial](https://github.com/ZQM-Labs/quest-authoring/blob/main/guide/write-your-first-quest.md), then venue permissions, player compatibility and playtests. A sample URL or JSON file does not create a ready-made host event.
 
-## Repository role and status
+## Purpose and scope
+
+The public catalog of ZQM Labs quest-pack samples, edition documentation, and release artifacts. It is a content catalog, not proof that every edition is bookable or field-ready.
+
+## Status
 
 **Status:** Active, public. Edition catalog and distribution point for ZQM Labs quest packs.
 
@@ -178,6 +182,33 @@ The edition table is a catalog/status summary, not proof that a date-specific ev
 
 For Wisp's Lost Lanterns, verify the exact GitHub Release/tag, tested pack artifact, compatible player version, playtest/field-validation record, and organizer materials. Separately verify the end-to-end checkout/payment/confirmation/fulfillment path. Keep these as separate gates: a published pack is not proof of working checkout, and working checkout is not proof of field approval. Until evidence is linked, label unresolved states **unverified** rather than assuming the scheduled window or the existing "Pilot" label proves completion.
 
+## Coordinate reference systems and spatial semantics
+
+Quest-pack JSON can include checkpoint coordinates, but the published sample's example coordinates and objects are explicitly not a verified route in every neighborhood. A pack passing structural validation does not establish coordinate accuracy, lawful access, venue permission, safe placement, accessibility, or current route conditions. Preserve coordinate field semantics and axis order from the SPEC; document source, CRS, units, and transformations for any real route. Review every real checkpoint on site before an event.
+
+## Data provenance and licensing
+
+This repository contains the free six-stop Wisp's Warm-Up sample and edition documentation. Paid-edition answer keys and print sets are delivered privately and must not be stored here. The Wisp's Lost Lanterns browser demo is separate from the editable JSON sample. Future public packs must identify asset/data provenance, license, attribution, and any location/privacy constraints; do not publish private access codes or answers. Repository code and public sample are MIT-licensed; third-party story/art/map assets retain their own terms.
+
+## Performance and operational limits
+
+The catalog and sample do not establish that every edition is currently orderable or bookable. The README records that `editions/` currently contains documentation but no committed edition JSON artifacts; preserve that boundary until release artifacts are actually added. A valid pack does not prove player performance, offline behavior, or field usability; those require the target player build and device/venue playtests.
+
+## Security
+
+Keep paid answer keys, active access codes, private print sets, and participant data out of public releases and commits. Treat QR/access codes as bearer material and protect private kit artifacts. Validate the exact JSON artifact and target player compatibility before release; a validator pass or pinned CI run alone is not release approval. Verify venue permissions, route safety, and privacy before publishing any real-world coordinates.
+
+## Relationships
+
+- **Format authority:** [quest-authoring](https://github.com/ZQM-Labs/quest-authoring) defines SPEC v1, the Python validator, and generator. The pack workflow pins an immutable validator revision, so it may not include newer authoring preflight behavior.
+- **Runtime:** [quest-player](https://github.com/ZQM-Labs/quest-player) has its own runtime parser; authoring/pack CI acceptance is not equivalent to player acceptance.
+- **Organizer delivery:** [organizer-toolkit](https://github.com/ZQM-Labs/organizer-toolkit) covers private QR-kit generation and host operations.
+- **Field evidence:** [playtests](https://github.com/ZQM-Labs/playtests) stores version-specific route/device evidence.
+
+## Maintenance
+
+Maintained independently by ZQM Labs as the public quest-pack catalog. Keep edition status, actual release artifacts, checkout availability, and field-readiness separate. Recheck the pinned authoring-validator commit when changing the CI workflow; update the pin only after compatibility review. Preserve the distinction between public sample content and private paid-edition materials.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
@@ -220,3 +251,4 @@ pip install -r requirements.txt
 Pick an edition from [The editions](#the-editions), generate or download
 its pack, and load it into the quest player to run a game. The free
 sample quest is the quickest way to see the pack format in action.
+undefined
