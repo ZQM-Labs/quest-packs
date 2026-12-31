@@ -106,16 +106,15 @@ live in [ZQM-Labs/quest-authoring](https://github.com/ZQM-Labs/quest-authoring).
 
 The pack CI workflow currently checks out the authoring validator at the
 immutable revision
-[`feca0db4d999510d022b23655bdc524d8ceee70d`](https://github.com/ZQM-Labs/quest-authoring/commit/feca0db4d999510d022b23655bdc524d8ceee70d),
+[`5248f85fac1cc9d990fac013293e3aa9158e6515`](https://github.com/ZQM-Labs/quest-authoring/commit/5248f85fac1cc9d990fac013293e3aa9158e6515),
 rather than tracking the latest `main`. This preserves a reviewed validator
 snapshot, but it means the pack workflow does **not** automatically exercise
-newer authoring-CLI preflight behavior. In particular, the current
-quest-authoring `main` rejects duplicate JSON keys, non-standard
-`NaN`/`Infinity` values, malformed UTF-8, and files over 4 MiB before
-schema validation; those strict-source checks are not present in the pinned
-CI revision. Do not treat the pinned pack CI result as evidence that those
-newer checks ran. Runtime acceptance still requires loading the exact artifact
-in the target player version and completing the release checks above.
+authoring-CLI preflight behavior added after that revision. The pinned
+revision (refreshed 2026-12-31) does include the strict-source checks that
+reject duplicate JSON keys, non-standard `NaN`/`Infinity` values, malformed
+UTF-8, and files over 4 MiB before schema validation. Runtime acceptance
+still requires loading the exact artifact in the target player version and
+completing the release checks above.
 
 At present, `editions/` contains edition documentation but no committed
 edition JSON artifacts; the workflow explicitly reports that state and
